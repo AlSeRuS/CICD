@@ -1,0 +1,74 @@
+stages:
+  - style
+  - build
+  - test
+  - deploy
+
+default:
+  tags:
+    - CICD
+
+.dubl:
+  after_script:
+    - bash src/telegram.sh
+  only:
+    - develop
+
+style_cat:
+  stage: style
+  extends: .dubl
+  script:
+    - echo "Проверка на стиль s21_cat"
+    - cd src/cat
+    - cp ../../materials/linters/.clang-format .
+    - clang-format -n --Werror s21_cat.c
+
+style_grep:
+  stage: style
+  extends: .dubl
+  script:
+    - echo "Проверка на стиль s21_grep"
+    - cd src/grep
+    - cp ../../materials/linters/.clang-format .
+    - clang-format -n --Werror s21_grep.c
+
+build1:
+  stage: build
+  extends: .dubl
+  script:
+    - echo "Билдим:"
+    - cd src/cat
+    - make s21_cat
+    - cd ../grep
+    - make s21_grep
+  artifacts:
+    paths:
+      - src/cat/s21_cat
+      - src/grep/s21_grep
+    expire_in: 30 days
+
+test_cat:
+  stage: test
+  extends: .dubl
+  script:
+    - echo "Тестирование s21_cat"
+    - cd src/cat
+    - make -s test >> changes.diff
+    - bash ../test.sh
+
+test_grep:
+  stage: test
+  extends: .dubl
+  script:
+    - echo "Тестирование s21_grep"
+    - cd src/grep
+    - make -s test >> changes.diff
+    - bash ../test.sh
+
+deploy1:
+  extends: .dubl
+  stage: deploy
+  when: manual
+  script:
+    - echo "Копируем s21_cat и s21_grep на vm2"
+    - bash src/deploy.sh

@@ -1,0 +1,24 @@
+
+       manual page, send a mail to man-pages@man7.org
+
+
+
+
+
+              The cat utility serves a dual purpose: concatenating and printing. With a single argument,
+        it is often used to print a file to the user's terminal emulator (or historically to a 
+        computer terminal or teletype). With more than one argument, it concatenates several 
+        files. The combined result is by default also printed to the terminal, but often users 
+        redirect the result into yet another file.[9] Hence printing a single file to the 
+        terminal is a special use-case of this concatenation program. Yet, this is its most 
+        common use.[3]
+
+              The Single Unix Specification defines the operation of cat to read files in the sequence 
+       given in its arguments, writing their contents to the standard output in the same sequence. 
+       The specification mandates the support of one option flag, u for unbuffered output, meaning 
+       that each byte is written after it has been read. Some operating systems, like the ones 
+       using GNU Core Utilities, do this by default and ignore the flag.[10]
+
+       If one of the input filenames is specified as a single hyphen (-), then cat reads from 
+       standard input at that point in the sequence. If no files are specified, cat reads from 
+       standard input only.
